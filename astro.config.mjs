@@ -21,7 +21,9 @@ export default defineConfig({
 				attrs: {
 					defer: true,
 					src: "https://quizfreely.org/umami/script.js",
-					"data-website-id": "66bb49b5-7ae1-47a7-b53a-4be4adcccad9"
+					"data-website-id": "66bb49b5-7ae1-47a7-b53a-4be4adcccad9",
+					"data-performance": "true",
+					"data-errors": "true",
 				}
 			}],
 			sidebar: [
