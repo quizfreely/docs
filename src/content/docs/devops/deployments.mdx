@@ -1,10 +1,10 @@
 ---
 title: Production Deployments
-description: Overview of automated deployment workflows for the web-app, API, and documentation site
+description: Overview of automated deployment workflows for the web-app and API
 ---
 import { FileTree } from '@astrojs/starlight/components';
 
-The repository `quizfreely/quizfreely` has a GitHub Actions workflow, `.github/workflows/deploy-prod.yml`, to automate the process of deploying new versions of the web app and API. Quizfreely's documentation, `quizfreely/docs`, also has a workflow to update the documentation website, `update-site.yml`.
+The repository `quizfreely/quizfreely` has a GitHub Actions workflow, `.github/workflows/deploy-prod.yml`, to automate the process of deploying new versions of the web app and API.
 
 The web app & API are both updated in the same workflow so that there is zero (or minimal) downtime and no moments where the web app or API is "partially updated" (which would cause errors for anyone using the website while it's being updated).
 
@@ -42,13 +42,9 @@ To avoid partial updates or downtime, the server has a symlink to the folder wit
 
 Also, to rollback an update, all we need to do is change the `current` symlink back to the old version it used to point to. The folder that the `current` symlink used to point to still exists during and after an update, so rolling back is really simple.
 
-`quizfreely/docs`' update-site workflow builds the docs site's static pages and uploads them to the server.
-
-Our server uses Caddy to reverse proxy quizfreely.org to qzfr-web's service and quizfreely.org/api to qzfr-api's service, and Caddy also serves static files for Quizfreely's web-app and documentation site.
+Our server uses Caddy to reverse proxy quizfreely.org to qzfr-web's service and quizfreely.org/api to qzfr-api's service, and Caddy also serves static files for Quizfreely's web-app.
 
 The web-app's static files like JS, CSS, etc are in `/_app/`, `/_app/immutable/` and `/immutable/`.
-
-The documentation site under `quizfreely.org/docs/` is made with Astro and built into a static site, with it's static files under `/srv/quizfreely-docs/www/`.
 
 The `Caddyfile` for Quizfreely's production server is in `quizfreely/quizfreely` at `config/Caddyfile`.
 
