@@ -3,7 +3,7 @@ title: API
 description: Documentation for Quizfreely's API & it's source code
 ---
 
-Quizfreely's backend is a GraphQL API written in Go/Golang. It's open source & licensed under AGPL-3.0.
+Quizfreely's backend is a GraphQL API written in Go/Golang. It's open source & licensed under AGPL-3.0-or-later.
 
 It's repository is quizfreely/api: [Codeberg](https://codeberg.org/quizfreely/api) & [GitHub](https://github.com/quizfreely/api)
 
